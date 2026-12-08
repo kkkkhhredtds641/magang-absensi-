@@ -1,0 +1,1 @@
+<div class="footer-note">Sistem Informasi Manajemen Absensi Magang · PHP Native & MySQL</div></main></div><script src="assets/js/app.js"></script></body></html>
