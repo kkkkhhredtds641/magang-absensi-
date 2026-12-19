@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS db_absensi_magang CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE db_absensi_magang;
-
 CREATE TABLE IF NOT EXISTS admins (
  id INT AUTO_INCREMENT PRIMARY KEY,
  nama VARCHAR(100) NOT NULL,

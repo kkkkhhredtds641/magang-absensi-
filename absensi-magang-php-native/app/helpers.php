@@ -36,11 +36,11 @@ function csrf_token(): string {
 function csrf_field(): string {
     return '<input type="hidden" name="_csrf" value="'.e(csrf_token()).'">';
 }
-function csrf_valid(?string $token): bool {
+function csrf_valid($token): bool {
     return is_string($token) && $token !== '' && hash_equals($_SESSION['_csrf'] ?? '', $token);
 }
 function verify_csrf(): void {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_valid($_POST['_csrf'] ?? '')) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_valid($_POST['_csrf'] ?? null)) {
         http_response_code(419);
         exit('Permintaan tidak valid. Muat ulang halaman.');
     }

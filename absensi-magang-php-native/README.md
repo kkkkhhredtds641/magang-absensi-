@@ -8,7 +8,7 @@ Aplikasi PHP Native + MySQL/MariaDB untuk XAMPP. Butuh PHP 7.4 atau lebih baru (
 3. Buka phpMyAdmin: `http://localhost/phpmyadmin`.
 4. Import file `database/schema.sql`.
 5. Sesuaikan kredensial database pada `app/config/database.php`.
-6. Buat administrator pertama melalui phpMyAdmin dengan SQL berikut (ganti password hash menggunakan langkah di bawah).
+6. Buat administrator pertama melalui phpMyAdmin. Schema sengaja tidak membuat akun admin otomatis.
 
 Jika database sudah terpasang dari versi lama, jalankan migrasi berurutan melalui phpMyAdmin (tab SQL):
 1. `database/migrations/2026_11_student_accounts.sql` (hanya jika belum punya kolom `username`/`password_hash` di tabel `peserta`).
@@ -16,16 +16,24 @@ Jika database sudah terpasang dari versi lama, jalankan migrasi berurutan melalu
 
 Instalasi baru cukup mengimpor `database/schema.sql` (sudah mencakup semuanya).
 
-Cara termudah membuat hash:
-- Buat file sementara `public/hash.php` berisi `<?php echo password_hash('Admin123!', PASSWORD_DEFAULT);`
-- Buka `http://localhost/<nama-folder>/public/hash.php`, salin hasil hash.
-- Jalankan SQL: `INSERT INTO admins(nama,username,password) VALUES('Administrator','admin','PASTE_HASH_DI_SINI');`
-- Hapus `hash.php` setelah selesai.
+Untuk membuat akun pertama:
+- Buat hash password kuat di komputer lokal dengan PHP CLI: `php -r "echo password_hash('PASSWORD_PILIHAN_ANDA', PASSWORD_DEFAULT), PHP_EOL;"` (ganti teks di dalam tanda kutip dengan password pilihan Anda).
+- Di phpMyAdmin, jalankan `INSERT INTO admins(nama,username,password) VALUES('Administrator','admin','HASH_HASIL_PERINTAH');`.
+- Simpan password pilihan Anda untuk login. Database menyimpan hash, bukan password biasa.
 
 ## Jalankan
 Buka `http://localhost/<nama-folder>/`. Halaman aplikasi dan API berada di dalam folder `public/`; API absensi dipanggil melalui halaman Scan QR setelah administrator login.
 
-Login awal: username `admin`, password `Admin123!` (setelah hash dibuat dan SQL dijalankan).
+Login menggunakan username dan password yang dipilih saat membuat akun pertama.
+
+## Kelola dan pulihkan akun admin
+- Setelah login, gunakan menu **Kelola Admin** untuk menambah admin, mengganti password, atau menghapus akun admin lain. Password admin baru harus 12–72 karakter.
+- Untuk memulihkan akses saat tidak bisa login, salin `public/admin_recovery.php` ke hosting dan siapkan token rahasia lokal:
+  1. Buat token 64 karakter hex di komputer lokal: `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`.
+  2. Buat file `app/config/admin_recovery_token.php` di hosting dengan isi `<?php return 'TOKEN_64_KARAKTER_ANDA';` (ganti dengan token yang baru dibuat). File token dikecualikan dari Git.
+  3. Buka `https://<domain>/<folder>/public/admin_recovery.php`, masukkan token, username admin yang sudah ada, dan password baru minimal 12 karakter.
+  4. Token dihapus otomatis setelah reset berhasil. Hapus juga `public/admin_recovery.php` dari hosting segera setelah digunakan. Jika token tidak bisa dihapus otomatis, hapus kedua file secara manual.
+- Jangan memasukkan token pemulihan ke URL atau mengunggah file token ke repositori.
 
 ## Portal mahasiswa
 - Administrator membuat atau mengedit akun peserta dari menu **Data Peserta** dengan mengisi username dan password minimal 8 karakter.

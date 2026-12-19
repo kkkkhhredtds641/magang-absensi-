@@ -7,6 +7,7 @@ $flashMessage=get_flash();
 <nav class="nav">
 <a class="<?=active_page('dashboard',$currentPage)?>" href="dashboard.php"><?=icon('dashboard')?> Dashboard</a>
 <a class="<?=active_page('peserta',$currentPage)?>" href="peserta.php"><?=icon('users')?> Data Peserta</a>
+<a class="<?=active_page('admins',$currentPage)?>" href="admins.php"><?=icon('user')?> Kelola Admin</a>
 <a class="<?=active_page('absensi',$currentPage)?>" href="riwayat.php"><?=icon('clipboard')?> Data Absensi</a>
 <a class="<?=active_page('sesi',$currentPage)?>" href="sesi.php"><?=icon('clock')?> Sesi Absensi</a>
 <a class="<?=active_page('scan',$currentPage)?>" href="scan.php"><?=icon('scan')?> Scan QR</a>

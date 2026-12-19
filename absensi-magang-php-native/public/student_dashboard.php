@@ -55,9 +55,9 @@ if($today&&$today['check_out']){
 }
 $firstName=trim(explode(' ',$participant['nama'])[0]);
 $initial=strtoupper(substr($participant['nama'],0,1));
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2f63"><title>Portal Mahasiswa | Absensi Magang</title><link rel="stylesheet" href="assets/css/style.css"></head><body class="sp-body">
+?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3d34"><title>Portal Mahasiswa | Pengadilan Agama</title><link rel="stylesheet" href="assets/css/style.css?v=<?=filemtime(__DIR__.'/assets/css/style.css')?>"></head><body class="sp-body">
 <header class="sp-topbar"><div class="sp-topbar-in">
-    <a class="sp-brand" href="student_dashboard.php"><span class="brand-mark">◆</span><span><b>Absensi Magang</b><small>Portal Mahasiswa</small></span></a>
+    <a class="sp-brand" href="student_dashboard.php"><span class="sp-brand-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 24 7l17 10H7Z"/><path d="M10 20h28M13 22v16m7-16v16m8-16v16m7-16v16M10 41h28"/></svg></span><span><b>Pengadilan Agama</b><small>Portal Mahasiswa</small></span></a>
     <nav class="sp-nav" aria-label="Navigasi">
         <a href="#beranda" data-spy="beranda" class="active">Beranda</a><a href="#qr-pribadi" data-spy="qr-pribadi">QR Saya</a><a href="#riwayat" data-spy="riwayat">Riwayat</a><a href="#profil" data-spy="profil">Profil</a>
     </nav>
@@ -98,7 +98,7 @@ $initial=strtoupper(substr($participant['nama'],0,1));
 
     <section class="sp-card sp-hist sp-section" id="riwayat">
         <h2 class="sp-h"><?=icon('clipboard',18)?> Riwayat Absensi</h2>
-        <?php if(!$history):?><p class="sp-empty">Belum ada riwayat absensi. Riwayatmu akan muncul setelah check-in pertama.</p><?php else:?>
+        <?php if(!$history):?><div class="sp-empty-state"><span class="sp-empty-icon" aria-hidden="true"><?=icon('clipboard',22)?></span><b>Belum ada riwayat absensi</b><p>Riwayat kehadiranmu akan muncul di sini setelah check-in pertama.</p></div><?php else:?>
         <ul class="sp-hist-list"><?php foreach($history as $r):$ts=strtotime($r['tanggal']);$noOut=empty($r['check_out'])&&$r['tanggal']<$todayStr;?>
             <li class="sp-hist-item"><div class="sp-date"><b><?=date('j',$ts)?></b><span><?=e(bulan_id((int)date('n',$ts),true))?></span></div>
                 <div class="sp-hist-main"><b><?=e(hari_id((int)date('w',$ts)))?> · <?=e($r['sesi']??'—')?></b>
@@ -113,7 +113,7 @@ $initial=strtoupper(substr($participant['nama'],0,1));
         <dl class="sp-dl"><div><dt>Username</dt><dd><?=e($participant['username'])?></dd></div><div><dt>Email</dt><dd><?=e($participant['email']?:'—')?></dd></div><div><dt>Telepon</dt><dd><?=e($participant['telepon']?:'—')?></dd></div></dl>
     </section>
 </div>
-<div class="footer-note">Portal Mahasiswa · Informasi akun dan absensi pribadi</div></main>
+<div class="footer-note">Pengadilan Agama · Sistem Informasi Absensi Magang</div></main>
 
 <nav class="sp-bottomnav" aria-label="Navigasi utama">
     <a href="#beranda" data-spy="beranda" class="active"><?=icon('dashboard',20)?><span>Beranda</span></a>
